@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>150 Delicias en Airfryer - Recetario Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: #fff;
+        }
+        
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            margin: 10px;
+        }
+        
+        .cta-button:hover {
+            background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+        }
+        
+        .discount-badge {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: inline-block;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(255, 68, 68, 0.4);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .section {
+            margin: 60px 0;
+        }
+        
+        .section h2 {
+            text-align: center;
+            font-size: 2.2em;
+            color: #1a1a1a;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 2px solid #f5f5f5;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.2);
+            border-color: #ff6b35;
+        }
+        
+        .benefit-card h3 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .questions-section {
+            background: #f9f9f9;
+            padding: 40px 20px;
+            border-radius: 10px;
+        }
+        
+        .question-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .question-item h3 {
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+        
+        .testimonials {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            padding: 60px 20px;
+            border-radius: 10px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #ff6b35;
+        }
+        
+        .testimonial-card .stars {
+            color: #ffa500;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .testimonial-card .name {
+            font-weight: bold;
+            color: #ff6b35;
+            margin-top: 10px;
+        }
+        
+        .bonos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .bono-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .bono-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .bono-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            color: #ff6b35;
+        }
+        
+        .bono-value {
+            background: rgba(255, 107, 53, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border: 1px solid #ff6b35;
+        }
+        
+        .guarantee-box {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 5px 25px rgba(255, 107, 53, 0.3);
+        }
+        
+        .guarantee-box h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .price-section {
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 50px 20px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+        }
+        
+        .price-old {
+            font-size: 2em;
+            text-decoration: line-through;
+            opacity: 0.7;
+            color: #ff6b35;
+        }
+        
+        .price-new {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #ff6b35;
+        }
+        
+        .timer {
+            background: rgba(255, 107, 53, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.2em;
+            border: 2px solid #ff6b35;
+        }
+
+        .faq-section {
+            background: #f9f9f9;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-top: 60px;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #ff6b35;
+        }
+
+        .faq-item h3 {
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .steps-section {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+
+        .step-item {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #ff6b35;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .step-item h3 {
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .highlight-text {
+            color: #ff6b35;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+            
+            .benefits-grid, .bonos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .price-new {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>¿TU FREIDORA DE AIRE ESTÁ ACUMULANDO POLVO POR NO SABER COCINAR EN ELLA?</h1>
+            <p>Domina tu Airfryer y prepara todo tipo de recetas saludables desde deliciosos aperitivos hasta suculentos platos gourmet y postres irresistibles.</p>
+            <p><strong>Olvídate de pasar horas en la cocina y ahorra frustraciones innecesarias, comienza hoy a darle el máximo provecho.</strong></p>
+            <div class="discount-badge">50% DE DESCUENTO + 10 BONOS DE REGALO</div>
+            <a href="https://pay.hotmart.com/W89136030O?off=foxyh1z6&checkoutMode=10" class="cta-button">¡QUIERO EL EBOOK CON LA OFERTA Y LOS BONOS!</a>
+        </div>
+
+        <!-- Descripción del Producto -->
+        <div class="section">
+            <h2>¿QUÉ ES "150 DELICIAS EN AIRFRYER"?</h2>
+            <div class="benefit-card">
+                <p style="font-size: 1.1em; text-align: center;">
+                    <strong class="highlight-text">'150 Delicias en Airfryer'</strong> No es solo un recetario más. Ha sido creado por expertos en cocina y nutricionistas, optimizado para todos los modelos y marcas de freidora de aire.
+                </p>
+                <p style="font-size: 1.1em; text-align: center; margin-top: 20px;">
+                    Te ofrece una guía paso a paso para que cualquier receta salga perfecta, incluso si nunca has cocinado en ella o si eres principiante o un chef experimentado.
+                </p>
+                <p style="font-size: 1.2em; text-align: center; margin-top: 20px; color: #ff6b35; font-weight: bold;">
+                    Sorprende hoy mismo a tu familia y amigos con platos innovadores y sabrosos.
+                </p>
+            </div>
+        </div>
+
+        <!-- Preguntas -->
+        <div class="section questions-section">
+            <h2>DÉJANOS PREGUNTARTE:</h2>
+            <div class="question-item">
+                <h3>❓ ¿Tienes una freidora de aire y le das muy poco uso por no saber que recetas preparar ni como hacerlas?</h3>
+            </div>
+            <div class="question-item">
+                <h3>❓ ¿Llegas cansada o tienes poco tiempo para cocinar y quisieras preparar algo delicioso y rápido?</h3>
+            </div>
+            <div class="question-item">
+                <h3>❓ ¿Estas aburrida de las mismas recetas y te gustaría tener más variedad y sin tanto esfuerzo?</h3>
+            </div>
+            <div class="question-item">
+                <h3>❓ ¿Tienes miedo de dañar tu freidora de aire por no saber como utilizarla?</h3>
+            </div>
+            <div class="question-item">
+                <h3>❓ ¿Te gustaría consentir a tu familia con ricos y saludables platillos?</h3>
+            </div>
+            <h2 style="margin-top: 40px; color: #ff6b35;">SI TU RESPUESTA ES SI, ENTONCES TENEMOS LA SOLUCIÓN PARA TI!!!</h2>
+        </div>
+
+        <!-- Beneficios -->
+        <div class="section">
+            <h2>¿QUÉ VAS A LOGRAR DESDE HOY?</h2>
+            <div class="benefit-card" style="text-align: center; font-size: 1.1em;">
+                <p>Con nuestro exclusivo Ebook aprenderás más de <strong class="highlight-text">150 deliciosas y saludables recetas</strong> entre desayunos, bocadillos y aperitivos, vegetales y acompañantes, carnes, pollos, pescados, postres, sopas, ensaladas y jugos.</p>
+                <p style="margin-top: 20px;">También aprenderás todas las recomendaciones necesarias para el buen uso de tu freidora de aire.</p>
+                <p style="margin-top: 20px; color: #ff6b35; font-weight: bold;">Podrás acceder y descargarlos desde tu Computadora, Teléfono Móvil o Tablet.</p>
+            </div>
+
+            <h2 style="margin-top: 60px;">¡CONOCE ALGUNOS BENEFICIOS DE NUESTRO EBOOK!</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>🍽️ RECETAS DELICIOSAS Y SIN REMORDIMIENTO</h3>
+                    <p>¡Disfruta platillos llenos de sabor y textura sin exceso de grasa, manteniendo una alimentación más saludable y ligera!</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>✨ COCINA LIMPIA Y SIN ESFUERZO</h3>
+                    <p>Olvídate de los derrames de aceite y las sartenes pegajosas.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🌬️ DESPÍDETE DE LOS MALOS OLORES</h3>
+                    <p>Prepara platos crocantes sin llenar tu cocina del molesto olor a fritura.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>⏰ MÁS TIEMPO, MENOS ESFUERZO</h3>
+                    <p>Imagina preparar una cena completa en menos de 20 minutos o tener más tiempo libre para disfrutar con tu familia gracias a la rapidez de tu freidora de aire.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🥗 CENAS MÁS LIGERAS CON AIRFRYER</h3>
+                    <p>Disfruta de tus platillos favoritos con hasta un 80% menos de grasa, sin sacrificar el sabor. ¡Comer saludable nunca fue tan fácil y delicioso!</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🎯 SACALE EL MAXIMO PROVECHO A TU AIRFRYER</h3>
+                    <p>Aprovecha al máximo tu AirFryer y descubre nuevas y deliciosas recetas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div style="text-align: center; margin: 60px 0;">
+            <div class="discount-badge">¡OFERTA POR TIEMPO LIMITADO!</div>
+            <a href="https://pay.hotmart.com/W89136030O?off=foxyh1z6&checkoutMode=10" class="cta-button">¡QUIERO EL EBOOK CON LA OFERTA Y LOS BONOS!</a>
+        </div>
+
+        <!-- Testimonios -->
+        <div class="section testimonials">
+            <h2 style="color: #1a1a1a;">¡COMENTARIOS RECIENTES!</h2>
+            
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>¡No puedo creer que haya tantas opciones saludables para la airfryer! Desde snacks hasta comidas completas, todo es delicioso y fácil de preparar. Además, ahorro tiempo en la cocina y mi salud lo agradece.</p>
+                <div class="name">Rosio L.</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>Lo mejor que he comprado para mi airfryer. Me ayuda a mantenerme en línea sin tener que comer comidas aburridas. Los snacks, las comidas principales, ¡todo es delicioso y fácil de hacer! Ya he recomendado este ebook a todos mis amigos.</p>
+                <div class="name">Carmen P.</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>Compré este ebook para variar mi alimentación, y fue una de las mejores decisiones. Las recetas están súper bien organizadas y explicadas paso a paso. Cada plato que he probado ha sido un éxito.</p>
+                <div class="name">Julia R.</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>Las recetas son tan creativas que he podido sorprender a mi familia con comidas que nunca imaginé hacer en la airfryer. Ahora disfrutamos de opciones saludables y deliciosas en minutos. ¡Totalmente recomendado!</p>
+                <div class="name">Marlene C.</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>¡Este ebook ha cambiado mi vida! Antes, pensaba que la comida saludable era aburrida y sin sabor. Ahora, con las recetas de este libro, disfruto de platos deliciosos y crujientes sin sentirme culpable. ¡Mi airfryer se ha convertido en mi mejor aliado en la cocina!</p>
+                <div class="name">Laura G.</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>Como madre ocupada, siempre estoy buscando formas de preparar comidas rápidas y saludables para mi familia. Este ebook ha sido un salvavidas. Las recetas son fáciles de seguir y los resultados son increíbles. ¡A mis hijos les encantan!</p>
+                <div class="name">Sofía R.</div>
+            </div>
+        </div>
+
+        <!-- Precio -->
+        <div class="price-section">
+            <h2 style="color: white;">¡NO TE PIERDAS ESTA GRAN OPORTUNIDAD!</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">Solo Por Hoy, puedes Adquirirlo con el <span class="highlight-text">50% DE DESCUENTO</span></p>
+            <div class="price-old">$40 USD</div>
+            <div class="price-new">$20 USD</div>
+            <p style="font-size: 1.1em;">Un único pago con acceso de por vida y derecho a todas las actualizaciones</p>
+            <div class="timer">⏰ ¡OFERTA POR TIEMPO LIMITADO!</div>
+            <a href="https://pay.hotmart.com/W89136030O?off=foxyh1z6&checkoutMode=10" class="cta-button">¡QUIERO EL EBOOK CON LA OFERTA Y LOS BONOS!</a>
+        </div>
+
+        <!-- Bonos -->
+        <div class="section">
+            <h2>¡ADEMÁS DEL 50% DE DESCUENTO HOY TAMBIÉN TE LLEVAS!</h2>
+            <h2 style="color: #ff6b35;">10 BONOS DE REGALO</h2>
+            
+            <div class="bonos-grid">
+                <div class="bono-card">
+                    <h3>📚 BONO #1</h3>
+                    <p><strong>EBOOK GUIA COMPLETA PARA FREIDORA DE AIRE</strong></p>
+                    <p style="margin-top: 15px;">Domina tu Airfryer desde cero. Esta guía esencial te enseña a usarla correctamente, sus funciones clave y cómo mantenerla.</p>
+                    <div class="bono-value">Valorado en $20 USD<br><strong>GRATIS SOLO POR HOY</strong></div>
+                </div>
+
+                <div class="bono-card">
+                    <h3>🇮🇹 BONO #2</h3>
+                    <p><strong>EBOOK RECETAS ITALIANAS EN AIRFRYER</strong></p>
+                    <p style="margin-top: 15px;">Prepara tus platos favoritos como pizzas, lasañas o pollo a la parmesana en tu Airfryer.</p>
+                    <div class="bono-value">Valorado en $20 USD<br><strong>GRATIS SOLO POR HOY</strong></div>
+                </div>
+
+                <div class="bono-card">
+                    <h3>🌮 BONO #3</h3>
+                    <p><strong>EBOOK RECETAS MEXICANAS EN AIRFRYER</strong></p>
+                    <p style="margin-top: 15px;">Descubre cómo hacer tacos, quesadillas, chiles rellenos y más, logrando texturas crujientes.</p>
+                    <div class="bono-value">Valorado en $20 USD<br><strong>GRATIS SOLO POR HOY</strong></div>
+                </div>
+
+                <div class="bono-card">
+                    <h3>🥤 BONO #4</h3>
+                    <p><strong>EBOOK RECETAS JUGOS DESINTOXICANTES</strong></p>
+                    <p style="margin-top: 15px;">Revitaliza tu cuerpo con jugos naturales que te ayudarán a desintoxicar tu organismo.</p>
+                    <div class="bono-value">Valorado en $20 USD<br><strong>GRATIS SOLO POR HOY</strong></div>
+                </div>
+
+                <div class="bono-card">
+                    <h3>🌱 BONO #5</h3>
+                    <p><strong>EBOOK RECETAS PARA VEGANOS Y VEGETARIANOS</strong></p>
+                    <p style="margin-top: 15px;">Prepara platos innovadores, llenos de sabor y 100% vegetales.</p>
+                    <div class="bono-value">Valorado en $20 USD<br><strong>GRATIS SOLO POR HOY</strong></div>
+                </div>
+
+                <div class="bono-card">
+                    <h3>🍞 BONO #6</h3>
+                    <p><strong>EBOOK RECETAS DE PAN</strong></p>
+                    <p style="margin-top: 15px;">Aprende a hornear desde panes básicos hasta opciones más elaboradas.</p>
+                    <div class="bono-value">Valorado en $20 USD<br><strong>GRATIS SOLO POR HOY</strong></div>
+                </div>
+
+                <div class="bono-card">
+                    <h3>🍲 BONO #7</h3>
+                    <p><strong>EBOOK SOPAS CASERAS</strong></p>
+                    <p style="margin-top: 15px;">Reconforta tu alma con sopas nutritivas, llenas de sabor y beneficios.</p>
+                    <div class="bono-value">Valorado en $20 USD<br><strong>GRATIS SOLO POR HOY</strong></div>
+                </div>
+
+                <div class="bono-card">
+                    <h3>🥗 BONO #8</h3>
+                    <p><strong>EBOOK ENSALADAS CREATIVAS</strong></p>
+                    <p style="margin-top: 15px;">Descubre combinaciones sorprendentes y aderezos únicos.</p>
+                    <div class="bono-value">Valorado en $20 USD<br><strong>GRATIS SOLO POR HOY</strong></div>
+                </div>
+
+                <div class="bono-card">
+                    <h3>🍊 BONO #9</h3>
+                    <p><strong>EBOOK JUGOS NATURALES</strong></p>
+                    <p style="margin-top: 15px;">Refresca y nutre tu cuerpo diariamente con jugos llenos de vitaminas.</p>
+                    <div class="bono-value">Valorado en $20 USD<br><strong>GRATIS SOLO POR HOY</strong></div>
+                </div>
+
+                <div class="bono-card">
+                    <h3>📊 BONO #10</h3>
+                    <p><strong>EBOOK TABLA NUTRICIONAL DE ALIMENTOS</strong></p>
+                    <p style="margin-top: 15px;">Controla tu alimentación con información detallada sobre calorías y nutrientes.</p>
+                    <div class="bono-value">Valorado en $20 USD<br><strong>GRATIS SOLO POR HOY</strong></div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <h2 style="color: #1a1a1a;">10 BONOS VALORADOS EN USD $200</h2>
+                <h2 style="color: #ff4444;">¡PERO HOY LOS OBTENDRÁS GRATIS!</h2>
+            </div>
+        </div>
+
+        <!-- Resumen -->
+        <div class="section" style="background: #f9f9f9; padding: 40px 20px; border-radius: 10px;">
+            <h2>EN RESUMEN… ¡RECORDEMOS TODO LO QUE RECIBIRÁS HOY!</h2>
+            <div class="benefit-card">
+                <h3 style="text-align: center; margin-bottom: 20px;">11 Ebooks con más de 300 deliciosas y saludables recetas en total</h3>
+                <ul style="font-size: 1.1em; line-height: 2; list-style: none;">
+                    <li>✅ Ebook #1 – 150 Delicias en Airfryer</li>
+                    <li>✅ Ebook #2 – Guia Completa para Freidora de Aire</li>
+                    <li>✅ Ebook #3 – 20 Recetas Italianas en Airfryer</li>
+                    <li>✅ Ebook #4 – 20 Recetas Mexicanas en Airfryer</li>
+                    <li>✅ Ebook #5 – 20 Recetas de Ensaladas Creativas</li>
+                    <li>✅ Ebook #6 – 20 Recetas de Jugos Saludables</li>
+                    <li>✅ Ebook #7 – 20 Recetas de Sopas Caseras</li>
+                    <li>✅ Ebook #8 – 10 Recetas de Jugos Desintoxicantes</li>
+                    <li>✅ Ebook #9 – 35 Recetas para Veganos y Vegetarianos</li>
+                    <li>✅ Ebook #10 – 10 Recetas de Pan</li>
+                    <li>✅ Ebook #11 – Tabla Nutricional de Alimentos</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Garantía -->
+        <div class="guarantee-box">
+            <h2>¡TU SATISFACCIÓN ESTA GARANTIZADA!</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">Estamos tan seguros de la calidad de nuestro contenido que te ofrecemos 7 días a partir de la compra, si dentro de ese período nuestro Ebook no cumple y/o supera tus expectativas, vamos a devolver tu dinero sin hacer preguntas.</p>
+            <p style="font-size: 1.1em; font-weight: bold;">Te lo garantiza Hotmart®, la plataforma donde vas a realizar el pago.</p>
+            <p style="font-size: 1.3em; margin-top: 20px; font-weight: bold;">(NO TIENES ABSOLUTAMENTE NADA QUE PERDER)</p>
+        </div>
+
+        <!-- Cómo Adquirirlo -->
+        <div class="steps-section">
+            <h2>¿CÓMO LO ADQUIERO?</h2>
+            
+            <div class="step-item">
+                <h3>1️⃣ HAZ CLIC SOBRE CUALQUIER BOTÓN NARANJA DE INSCRIPCIÓN</h3>
+                <p>Serás redirigido a una página en donde podrás efectuar el pago de forma segura. Recuerda que el monto será debitado en tu moneda local.</p>
+            </div>
+
+            <div class="step-item">
+                <h3>2️⃣ TIENES VARIOS MÉTODOS DE PAGO</h3>
+                <p>Si no tienes tarjeta de crédito, en la opción de pago con tarjeta de crédito, vas a utilizar tu tarjeta de débito, y la compra será efectiva. Recuerda que tienes 7 días de garantía, para una compra libre de riesgos.</p>
+            </div>
+
+            <div class="step-item">
+                <h3>3️⃣ DESPUÉS DE REALIZAR EL PAGO</h3>
+                <p>Te llegará de forma inmediata a tu correo electrónico el acceso a los EBOOKS, donde podrás ingresar y disfrutar del contenido hoy mismo (en ocasiones el correo de acceso llega a la carpeta de No deseado o Spam).</p>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-section">
+            <h2>PREGUNTAS FRECUENTES</h2>
+
+            <div class="faq-item">
+                <h3>¿Cómo recibiré mi compra? ¿Será un libro físico o digital?</h3>
+                <p>Recibirás tu compra en formato digital, en un archivo PDF que se enviará a tu correo electrónico después de realizar la compra. Podrás acceder al contenido de inmediato y leer el libro en cualquier dispositivo electrónico. También puedes imprimirlo si prefieres tener una copia en papel.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>¿El Pago es seguro?</h3>
+                <p>Sí, nosotros no tenemos acceso a tus datos registrados. Te lo garantiza Hotmart, empresa encargada de la gestión de pago y comercialización del curso.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>No tengo experiencia ¿El Ebook es para mi?</h3>
+                <p>Claro que si, este Ebook esta diseñado para personas sin ningún tipo de conocimiento en el tema hasta para los mas experimentados, empezarás a aprender todas las técnicas desde el nivel más básico.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>¿Cómo veo el contenido?</h3>
+                <p>Tendrás el acceso al Ebook a través de la plataforma de Hotmart, podrás verlo las 24h del día los 7 días de la semana desde cualquier Tablet, PC, laptop o celular. Incluso puedes Descargar la Aplicación para celular: Sparkle y ver el contenido hasta sin conexión a internet.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>¿Puedo Pagar En La Moneda De Mi País?</h3>
+                <p>Claro que sí, no importa en el país que vivas, puedes acceder al curso y puedes pagar en tu moneda local.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>¡No Tengo Tarjeta De Débito o Crédito! ¿Qué Hago?</h3>
+                <p>Dependiendo de tu país, tenemos la opción de pago en efectivo a través de nuestra pasarela de pagos (Pago-Efectivo, OXXO, Baloto, Sencillito), los pagos son 100% Seguros o puedes pedirle a un amigo o familiar que te ayude a realizar la compra.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>¿Cómo Funciona El Plazo De Garantía?</h3>
+                <p>El Plazo de Garantía es el período que tienes para pedir el reembolso integral del valor que pagaste por tu compra, cuando el producto no te sea satisfactorio. Una vez solicitado el reembolso, Hotmart lo procesa automáticamente hasta 5 días.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>¿Que es Hotmart?</h3>
+                <p>Es una empresa dedicada al comercio de productos digitales que está revolucionando el mercado y la forma de promover la educación. Desde el 2011 es el líder en la venta de cursos online y productos digitales en el mundo.</p>
+            </div>
+        </div>
+
+        <!-- CTA Final -->
+        <div style="text-align: center; margin: 60px 0;">
+            <h2 style="color: #1a1a1a; margin-bottom: 30px;">NO LO PIENSES MÁS… ¿DE QUÉ SIRVE TENER UN AIRFRYER Y NO SABER DARLE EL MÁXIMO PROVECHO?</h2>
+            <div class="discount-badge">¡ÚLTIMA OPORTUNIDAD!</div>
+            <a href="https://pay.hotmart.com/W89136030O?off=foxyh1z6&checkoutMode=10" class="cta-button" style="font-size: 1.4em; padding: 20px 50px;">¡LO QUIERO YA!</a>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; padding: 40px 20px; background: #f9f9f9; border-radius: 10px; margin-top: 60px;">
+            <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">DESCARGOS DE RESPONSABILIDAD IMPORTANTES: Este sitio no es parte del sitio web de Facebook o Facebook, Inc. Además, este sitio no está respaldado por Facebook de ninguna manera. FACEBOOK es una marca registrada de FACEBOOK, Inc.</p>
+            <p style="font-size: 0.9em; color: #666;">2025 | 150 Delicias en Airfryer | Todos los Derechos Reservados</p>
+        </div>
+    </div>
+</body>
+</html>
